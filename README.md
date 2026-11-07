@@ -24,7 +24,7 @@ The corpus is bilingual: English 555 (70.7%), Indonesian 230 (29.3%). The splits
 
 Label counts on the 753: frame F1 288, F5 192, F4 143, F2 110, F3 29; stance Supportive 306, Neutral 274, Opposed 182. F3 is only 3.8% of the data, so its scores are noisy.
 
-One important note: the labels are LLM-assisted, not human gold labels. Every score below measures fidelity to the thesis labeller, not accuracy against human truth. Do not compare test accuracy directly with the thesis inter-model agreement numbers.
+One important note: the codebook behind the labels is mine; an LLM applied it to the articles. A human audit checked a targeted set of high-disagreement cases, but the corpus was not independently labelled by humans, so the labels are not human gold. Every score below measures fidelity to the thesis labeller, not accuracy against human truth. Do not compare test accuracy directly with the thesis inter-model agreement numbers.
 
 ## Method
 
@@ -116,7 +116,7 @@ A negative result is a result when you can say why. The re-read is what turns "t
 
 ## Limitations
 
-Test set n=113, Indonesian n=33, so per-language numbers are indicative. Labels are LLM-assisted, not human gold. Two model families, one small tuning grid of three configs per task, selected on validation. Differences of one to six articles on a 113-article test set are not significance-tested, so the XLM-R gains are indicative, not proven. The re-read was a single reader, 12 articles, and one of them is genuinely borderline.
+Test set n=113, Indonesian n=33, so per-language numbers are indicative. The codebook is mine, but the labels were produced by an LLM applying it, not by independent human annotation. Two model families, one small tuning grid of three configs per task, selected on validation. Differences of one to six articles on a 113-article test set are not significance-tested, so the XLM-R gains are indicative, not proven. The re-read was a single reader, 12 articles, and one of them is genuinely borderline.
 
 ## What next
 
