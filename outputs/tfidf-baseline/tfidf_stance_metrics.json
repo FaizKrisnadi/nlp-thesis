@@ -1,0 +1,42 @@
+{
+  "task": "stance",
+  "model": "tfidf-logreg",
+  "n_train": 527,
+  "n_test": 113,
+  "accuracy": 0.6460176991150443,
+  "macro_f1": 0.6280177247331163,
+  "weighted_f1": 0.6334777402779527,
+  "per_class": {
+    "Supportive": {
+      "precision": 0.7115384615384616,
+      "recall": 0.8809523809523809,
+      "f1-score": 0.7872340425531915,
+      "support": 42.0
+    },
+    "Neutral": {
+      "precision": 0.6333333333333333,
+      "recall": 0.4418604651162791,
+      "f1-score": 0.5205479452054794,
+      "support": 43.0
+    },
+    "Opposed": {
+      "precision": 0.5483870967741935,
+      "recall": 0.6071428571428571,
+      "f1-score": 0.576271186440678,
+      "support": 28.0
+    },
+    "accuracy": 0.6460176991150443,
+    "macro avg": {
+      "precision": 0.6310862972153295,
+      "recall": 0.6433185677371723,
+      "f1-score": 0.6280177247331163,
+      "support": 113.0
+    },
+    "weighted avg": {
+      "precision": 0.6413521011294349,
+      "recall": 0.6460176991150443,
+      "f1-score": 0.6334777402779527,
+      "support": 113.0
+    }
+  }
+}

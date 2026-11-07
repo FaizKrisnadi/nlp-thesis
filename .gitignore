@@ -1,0 +1,12 @@
+# Private article text, never commit
+data/texts.csv
+data/texts_en.csv
+data/coded_outputs.csv
+data/splits/*.csv
+data/splits_en/*.csv
+__pycache__/
+*.pyc
+.venv/
+*.safetensors
+checkpoint-*/
+outputs/*/checkpoint-*/
