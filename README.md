@@ -1,5 +1,7 @@
 # nlp-thesis
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Can a transformer learn my thesis labels? Fine-tuning multilingual BERT and XLM-R on the labelled articles from my master's thesis, *Does the Label Matter?*, with a TF-IDF baseline, a truncation test, and a hand re-read of the misses.
 
 Labels, codebook, and prompts: [FaizKrisnadi/master-thesis](https://github.com/FaizKrisnadi/master-thesis). The article text is private and not in this repo. The split CSVs are not included either, since they contain article text; only the split counts in `data/splits/split_stats.json` are. To reproduce the splits, join the public labels to your own licensed copy of the corpus with `prepare_data.py`; see the Data section below.
@@ -56,17 +58,41 @@ Test set n=113, same split for every model.
 | Stance | mBERT, head plus tail | 0.628 | 0.620 |
 | Stance | XLM-R, config B, lr 2e-5, 6 epochs | 0.673 | 0.642 |
 
+![Test accuracy and macro F1 by model, frame and stance](figures/results-overview.svg)
+
+*Test set n=113. The y-axis starts at 0.55 so the small gaps are visible; the differences between models are one to six articles.*
+
 With multilingual BERT the transformer loses to word counting on frame in both versions, and ties it on stance in the first version, then falls slightly behind in the second. XLM-R changes the picture: it has the best macro F1 on frame, 0.707, and the best accuracy and macro F1 on stance, 0.673 and 0.642. But TF-IDF still has the best frame accuracy, 0.699 against 0.673, so the headline is mixed, not a clean win for the transformer.
 
-Per class, head only: frame F1 0.639, F2 0.651, F3 0.727, F4 0.444, F5 0.813. Stance Supportive 0.860, Neutral 0.500, Opposed 0.531. The transformer beats the baseline on F5 and Supportive, ties on F4, and is below it everywhere else.
+Per-class F1, frame:
 
-Per class, XLM-R: frame F1 0.620, F2 0.718, F3 0.889, F4 0.522, F5 0.787. Stance Supportive 0.854, Neutral 0.414, Opposed 0.658. XLM-R improves F2 and F4 on frame and Opposed on stance, but Neutral gets worse, 0.414 against 0.500 for multilingual BERT, with 24 of 43 true Neutral articles predicted Opposed. F3 support is 4, so its 0.889 is fragile.
+| Class | TF-IDF | mBERT, head only | XLM-R |
+|-------|--------|------------------|-------|
+| F1 | 0.737 | 0.639 | 0.620 |
+| F2 | 0.714 | 0.651 | 0.718 |
+| F3 | 0.750 | 0.727 | 0.889 |
+| F4 | 0.444 | 0.444 | 0.522 |
+| F5 | 0.781 | 0.813 | 0.787 |
+
+Per-class F1, stance:
+
+| Class | TF-IDF | mBERT, head only | XLM-R |
+|-------|--------|------------------|-------|
+| Supportive | 0.787 | 0.860 | 0.854 |
+| Neutral | 0.521 | 0.500 | 0.414 |
+| Opposed | 0.576 | 0.531 | 0.658 |
+
+The transformer beats the baseline on F5 and Supportive, ties on F4, and is below it everywhere else. XLM-R improves F2 and F4 on frame and Opposed on stance, but Neutral gets worse, 0.414 against 0.500 for multilingual BERT, with 24 of 43 true Neutral articles predicted Opposed. F3 support is 4, so its 0.889 is fragile.
 
 Per language, head only: frame, mBERT English 0.675, Indonesian 0.636; TF-IDF English 0.750, Indonesian 0.576. Stance, mBERT English 0.713, Indonesian 0.485; TF-IDF English 0.650, Indonesian 0.636. The model helps Indonesian frame and English stance, and fails badly on Indonesian stance. Indonesian test n=33 is small, so these splits are indicative, not precise.
 
 ## Why it fails
 
 The misses are mostly boundary cases, not obvious errors. F4, governance and environmental justice, is the weakest frame class, 8 of 22 right in the multilingual BERT head-only run, spread across F1, F2, and F3. XLM-R improves it to 12 of 22, but it still confuses F4 with F1 and F2. Neutral is the weakest stance class, 19 of 43 right for multilingual BERT, with 18 predicted Opposed. XLM-R makes it worse, 12 of 43 right, with 24 predicted Opposed. The Neutral versus Opposed boundary is still the hardest part of the task.
+
+![XLM-R frame confusion matrix, test set](figures/xlmr-frame-confusion.svg)
+
+*XLM-R frame confusion matrix, test set n=113. Rows are true labels, columns are predictions. F4 leaks into F1 and F2; the diagonal is strongest on F5 and F2.*
 
 Truncation is not the explanation. Head plus tail made both tasks slightly worse, and it made F4 worse still, 6 of 22 right, with 11 predicted F2. It also flipped the Neutral errors: in the head-only run they went mostly to Opposed, 18 against 6 Supportive; in the head-plus-tail run they went mostly to Supportive, 19 against 8 Opposed. The tail of an article pushes the model toward a positive reading, and the endings of governance stories sound like debt stories.
 
@@ -98,6 +124,18 @@ A sliding window instead of head plus tail, so the model sees the whole article.
 
 ## Reproducibility
 
-Code: `prepare_data.py`, `train.py`, `evaluate.py`, `baseline_tfidf.py` in this repo. Train with `python3 train.py --task frame --train_file data/splits/train.csv --val_file data/splits/val.csv --output_dir outputs/mbert-frame`, and the same for stance. Add `--input_mode head_tail` for the head-plus-tail version. XLM-R: `python3 train.py --task frame --train_file data/splits/train.csv --val_file data/splits/val.csv --output_dir outputs/xlmr-frame-C --model_name xlm-roberta-base --lr 3e-5 --epochs 4`, and stance with `--task stance --output_dir outputs/xlmr-stance-B --epochs 6`. Evaluate with `evaluate.py` on `data/splits/test.csv`.
+Code: `prepare_data.py`, `train.py`, `evaluate.py`, `baseline_tfidf.py` in this repo.
+
+First, build the splits. The labels come from the thesis repo, `data/processed/coded_outputs.csv`; the texts are your own licensed copy of the corpus, which is private and not in this repo:
+
+```bash
+python3 prepare_data.py --labels <path-to-coded_outputs.csv> --texts <path-to-private-texts.csv> --out_dir data/splits
+```
+
+This writes `train.csv`, `val.csv`, `test.csv`, and `split_stats.json` into `data/splits/`, with the fixed 70/15/15 split, seed 42, stratified by frame. The split CSVs contain article text, so they stay out of the repo; only `split_stats.json` is committed.
+
+Then train with `python3 train.py --task frame --train_file data/splits/train.csv --val_file data/splits/val.csv --output_dir outputs/mbert-frame`, and the same for stance. Add `--input_mode head_tail` for the head-plus-tail version. XLM-R: `python3 train.py --task frame --train_file data/splits/train.csv --val_file data/splits/val.csv --output_dir outputs/xlmr-frame-C --model_name xlm-roberta-base --lr 3e-5 --epochs 4`, and stance with `--task stance --output_dir outputs/xlmr-stance-B --epochs 6`. Evaluate with `evaluate.py` on `data/splits/test.csv`.
+
+The figures in this README are generated from the metrics in `outputs/` with `python3 figures/make_figures.py`.
 
 The article text in `data/` is private and not in this repo. Splits, labels, metrics, confusion matrices, and the error analysis are in `data/splits/`, `outputs/`, and `outputs/error-analysis/`.
