@@ -24,21 +24,29 @@ A later experiment can test title plus lead, or a sliding window, and check
 whether F5 vs F1 confusion changes.
 """
 
+from __future__ import annotations
+
 import argparse
 
 import numpy as np
-import pandas as pd
 import torch
+from sklearn.metrics import accuracy_score, f1_score
 from sklearn.utils.class_weight import compute_class_weight
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
+    DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
+    set_seed,
 )
 
-FRAME_LABELS = ["F1", "F2", "F3", "F4", "F5"]
-STANCE_LABELS = ["Supportive", "Neutral", "Opposed"]
+from common import (
+    encode_texts,
+    get_task_spec,
+    load_split_data,
+    validate_encode_options,
+)
 
 
 class WeightedTrainer(Trainer):
@@ -49,19 +57,47 @@ class WeightedTrainer(Trainer):
         self.class_weights = class_weights
 
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-        labels = inputs.pop("labels")
-        outputs = model(**inputs)
-        logits = outputs.logits
-        weights = self.class_weights.to(logits.device) if self.class_weights is not None else None
+        labels = inputs["labels"]
+        model_inputs = {k: v for k, v in inputs.items() if k != "labels"}
+        outputs = model(**model_inputs)
+        # Compute weighted cross-entropy in float32 to avoid fp16/bf16 dtype mismatches.
+        logits = outputs.logits.float()
+        weights = (
+            self.class_weights.to(device=logits.device, dtype=logits.dtype)
+            if self.class_weights is not None
+            else None
+        )
         loss_fn = torch.nn.CrossEntropyLoss(weight=weights)
         loss = loss_fn(logits, labels)
         return (loss, outputs) if return_outputs else loss
 
 
-def load_data(path, task):
-    df = pd.read_csv(path)
-    label_col = "frame_label" if task == "frame" else "stance_label"
-    return df["text"].astype(str).tolist(), df[label_col].astype(int).tolist()
+def compute_metrics(eval_pred) -> dict[str, float]:
+    """Compute validation accuracy and macro F1 for model selection."""
+    logits, labels = eval_pred
+    if isinstance(logits, tuple):
+        logits = logits[0]
+    preds = np.argmax(logits, axis=-1)
+    return {
+        "accuracy": float(accuracy_score(labels, preds)),
+        "macro_f1": float(f1_score(labels, preds, average="macro", zero_division=0)),
+    }
+
+
+class EncodedTextDataset(torch.utils.data.Dataset):
+    """Dataset wrapping pre-tokenized encodings and integer labels."""
+
+    def __init__(self, encodings: dict[str, list[list[int]]], labels: list[int]):
+        self.enc = encodings
+        self.labels = labels
+
+    def __len__(self) -> int:
+        return len(self.labels)
+
+    def __getitem__(self, idx: int) -> dict[str, torch.Tensor]:
+        item = {k: torch.tensor(v[idx]) for k, v in self.enc.items()}
+        item["labels"] = torch.tensor(self.labels[idx])
+        return item
 
 
 def main() -> None:
@@ -79,53 +115,24 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    label_names = FRAME_LABELS if args.task == "frame" else STANCE_LABELS
+    set_seed(args.seed)
+    validate_encode_options(args.max_len, args.input_mode)
+
+    label_names, _ = get_task_spec(args.task)
     num_labels = len(label_names)
 
-    train_texts, train_labels = load_data(args.train_file, args.task)
-    val_texts, val_labels = load_data(args.val_file, args.task)
+    train_texts, train_labels, _ = load_split_data(args.train_file, args.task)
+    val_texts, val_labels, _ = load_split_data(args.val_file, args.task)
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
-
-    def tokenize(texts):
-        if args.input_mode == "head":
-            return tokenizer(
-                texts, truncation=True, max_length=args.max_len, padding=False
-            )
-        # head_tail: first half of the token budget from the start of the
-        # article, second half from the end, so the conclusion is not lost
-        # when an article exceeds max_len. Same budget as head mode.
-        half = (args.max_len - 2) // 2
-        raw = tokenizer(texts, add_special_tokens=False)["input_ids"]
-        input_ids = []
-        attention_mask = []
-        for ids in raw:
-            if len(ids) > args.max_len - 2:
-                ids = ids[:half] + ids[-half:]
-            seq = [tokenizer.cls_token_id] + ids + [tokenizer.sep_token_id]
-            input_ids.append(seq)
-            attention_mask.append([1] * len(seq))
-        return {"input_ids": input_ids, "attention_mask": attention_mask}
-
-    train_enc = tokenize(train_texts)
-    val_enc = tokenize(val_texts)
-
-    class TorchDataset(torch.utils.data.Dataset):
-        def __init__(self, enc, labels):
-            self.enc = enc
-            self.labels = labels
-
-        def __len__(self):
-            return len(self.labels)
-
-        def __getitem__(self, idx):
-            item = {k: torch.tensor(v[idx]) for k, v in self.enc.items()}
-            item["labels"] = torch.tensor(self.labels[idx])
-            return item
+    train_enc = encode_texts(
+        tokenizer, train_texts, max_len=args.max_len, input_mode=args.input_mode
+    )
+    val_enc = encode_texts(
+        tokenizer, val_texts, max_len=args.max_len, input_mode=args.input_mode
+    )
 
     # Pad dynamically per batch, to the longest sequence in that batch.
-    from transformers import DataCollatorWithPadding
-
     collator = DataCollatorWithPadding(tokenizer=tokenizer)
 
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -152,8 +159,10 @@ def main() -> None:
         per_device_eval_batch_size=args.batch_size,
         eval_strategy="epoch",
         save_strategy="epoch",
+        save_total_limit=1,
         load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
+        metric_for_best_model="macro_f1",
+        greater_is_better=True,
         seed=args.seed,
         logging_steps=20,
         report_to=[],
@@ -162,9 +171,10 @@ def main() -> None:
     trainer = WeightedTrainer(
         model=model,
         args=training_args,
-        train_dataset=TorchDataset(train_enc, train_labels),
-        eval_dataset=TorchDataset(val_enc, val_labels),
+        train_dataset=EncodedTextDataset(train_enc, train_labels),
+        eval_dataset=EncodedTextDataset(val_enc, val_labels),
         data_collator=collator,
+        compute_metrics=compute_metrics,
         class_weights=class_weights,
     )
     trainer.train()

@@ -10,6 +10,9 @@ All numbers come from the metrics.json and confusion_matrix.csv files in
 outputs/, never from hand-typed values.
 """
 
+from __future__ import annotations
+
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -62,7 +65,7 @@ def style(ax):
     ax.set_axisbelow(True)
 
 
-def results_overview():
+def results_overview(png_dir: Path | None = None) -> None:
     plt.rcParams["font.family"] = "DejaVu Sans"
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.0))
     x = np.arange(len(MODELS))
@@ -108,12 +111,14 @@ def results_overview():
     fig.tight_layout(rect=[0, 0.05, 1, 1])
     out_svg = FIG_DIR / "results-overview.svg"
     fig.savefig(out_svg, format="svg")
-    fig.savefig("/tmp/results-overview.png", format="png", dpi=150)
+    if png_dir is not None:
+        png_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(png_dir / "results-overview.png", format="png", dpi=150)
     plt.close(fig)
     print(f"Wrote {out_svg}")
 
 
-def xlmr_frame_confusion():
+def xlmr_frame_confusion(png_dir: Path | None = None) -> None:
     path = ROOT / "outputs/xlmr-frame-C/eval/confusion_matrix.csv"
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.reader(f))
@@ -140,12 +145,26 @@ def xlmr_frame_confusion():
     fig.tight_layout()
     out_svg = FIG_DIR / "xlmr-frame-confusion.svg"
     fig.savefig(out_svg, format="svg")
-    fig.savefig("/tmp/xlmr-frame-confusion.png", format="png", dpi=150)
+    if png_dir is not None:
+        png_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(png_dir / "xlmr-frame-confusion.png", format="png", dpi=150)
     plt.close(fig)
     print(f"Wrote {out_svg}")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--png-dir",
+        type=Path,
+        default=None,
+        help="Optional directory to write PNG copies alongside the SVG figures.",
+    )
+    args = parser.parse_args()
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    results_overview()
-    xlmr_frame_confusion()
+    results_overview(png_dir=args.png_dir)
+    xlmr_frame_confusion(png_dir=args.png_dir)
+
+
+if __name__ == "__main__":
+    main()
