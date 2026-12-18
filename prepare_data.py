@@ -18,6 +18,8 @@ class (F3, 29 articles in the public coded outputs). Stance counts per split
 are reported for checking, even though the split is not stratified by stance.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
@@ -25,8 +27,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-FRAME_MAP = {"F1": 0, "F2": 1, "F3": 2, "F4": 3, "F5": 4}
-STANCE_MAP = {"Supportive": 0, "Neutral": 1, "Opposed": 2}
+from common import FRAME_MAP, STANCE_MAP
 
 
 def main() -> None:
@@ -64,6 +65,8 @@ def main() -> None:
     if merged["frame_label"].isna().any() or merged["stance_label"].isna().any():
         bad = merged[merged["frame_label"].isna() | merged["stance_label"].isna()]
         raise ValueError(f"Unknown frame or stance codes in rows: {bad['document_id'].tolist()[:10]}")
+    merged["frame_label"] = merged["frame_label"].astype(int)
+    merged["stance_label"] = merged["stance_label"].astype(int)
 
     data = merged[["document_id", "full_text", "frame_label", "stance_label"]].rename(
         columns={"full_text": "text"}
@@ -99,8 +102,14 @@ def main() -> None:
     for name, split in [("train", train), ("val", val), ("test", test)]:
         stats["splits"][name] = {
             "n": int(len(split)),
-            "frame_counts": split["frame_label"].value_counts().sort_index().to_dict(),
-            "stance_counts": split["stance_label"].value_counts().sort_index().to_dict(),
+            "frame_counts": {
+                int(k): int(v)
+                for k, v in split["frame_label"].value_counts().sort_index().items()
+            },
+            "stance_counts": {
+                int(k): int(v)
+                for k, v in split["stance_label"].value_counts().sort_index().items()
+            },
         }
     with open(out_dir / "split_stats.json", "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)

@@ -10,6 +10,8 @@ Do not compare these scores directly with thesis inter-model agreement
 is not the same metric as accuracy against a held-out label set.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
@@ -24,8 +26,22 @@ from sklearn.metrics import (
 )
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-FRAME_LABELS = ["F1", "F2", "F3", "F4", "F5"]
-STANCE_LABELS = ["Supportive", "Neutral", "Opposed"]
+from common import (
+    encode_texts,
+    get_task_spec,
+    load_split_data,
+    validate_encode_options,
+)
+
+
+def select_device() -> torch.device:
+    """Select CUDA, Apple MPS, or CPU for evaluation."""
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    mps_backend = getattr(torch.backends, "mps", None)
+    if mps_backend is not None and mps_backend.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
 
 
 def main() -> None:
@@ -39,46 +55,36 @@ def main() -> None:
     parser.add_argument("--input_mode", choices=["head", "head_tail"], default="head")
     args = parser.parse_args()
 
-    label_names = FRAME_LABELS if args.task == "frame" else STANCE_LABELS
-    label_col = "frame_label" if args.task == "frame" else "stance_label"
-
-    df = pd.read_csv(args.test_file)
-    texts = df["text"].astype(str).tolist()
-    y_true = df[label_col].astype(int).tolist()
+    validate_encode_options(args.max_len, args.input_mode)
+    label_names, _ = get_task_spec(args.task)
+    texts, y_true, doc_ids = load_split_data(
+        args.test_file, args.task, require_document_id=True
+    )
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(args.model_dir)
     model.eval()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = select_device()
     model.to(device)
-
-    def encode(batch):
-        if args.input_mode == "head":
-            return tokenizer(
-                batch, truncation=True, max_length=args.max_len, padding=True, return_tensors="pt"
-            )
-        # head_tail: same rule as train.py, first half from the start,
-        # second half from the end of the article.
-        half = (args.max_len - 2) // 2
-        raw = tokenizer(batch, add_special_tokens=False)["input_ids"]
-        seqs = []
-        for ids in raw:
-            if len(ids) > args.max_len - 2:
-                ids = ids[:half] + ids[-half:]
-            seqs.append([tokenizer.cls_token_id] + ids + [tokenizer.sep_token_id])
-        return tokenizer.pad(
-            {"input_ids": seqs}, padding=True, return_tensors="pt"
-        )
 
     y_pred = []
     with torch.no_grad():
         for i in range(0, len(texts), args.batch_size):
             batch = texts[i : i + args.batch_size]
-            enc = encode(batch).to(device)
+            enc = encode_texts(
+                tokenizer,
+                batch,
+                max_len=args.max_len,
+                input_mode=args.input_mode,
+                pad=True,
+                return_tensors="pt",
+            )
+            enc = {k: v.to(device) for k, v in enc.items()}
             logits = model(**enc).logits
             y_pred.extend(torch.argmax(logits, dim=-1).cpu().tolist())
 
+    label_indices = list(range(len(label_names)))
     metrics = {
         "task": args.task,
         "n_test": int(len(y_true)),
@@ -87,7 +93,12 @@ def main() -> None:
         "weighted_f1": float(f1_score(y_true, y_pred, average="weighted", zero_division=0)),
     }
     report = classification_report(
-        y_true, y_pred, target_names=label_names, output_dict=True, zero_division=0
+        y_true,
+        y_pred,
+        labels=label_indices,
+        target_names=label_names,
+        output_dict=True,
+        zero_division=0,
     )
     metrics["per_class"] = report
 
@@ -96,13 +107,17 @@ def main() -> None:
     with open(out_dir / "metrics.json", "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
 
-    cm = confusion_matrix(y_true, y_pred, labels=list(range(len(label_names))))
+    cm = confusion_matrix(y_true, y_pred, labels=label_indices)
     cm_df = pd.DataFrame(cm, index=label_names, columns=label_names)
     cm_df.to_csv(out_dir / "confusion_matrix.csv")
 
-    pred_df = df[["document_id"]].copy()
-    pred_df["true_label"] = [label_names[i] for i in y_true]
-    pred_df["pred_label"] = [label_names[i] for i in y_pred]
+    pred_df = pd.DataFrame(
+        {
+            "document_id": doc_ids,
+            "true_label": [label_names[i] for i in y_true],
+            "pred_label": [label_names[i] for i in y_pred],
+        }
+    )
     pred_df.to_csv(out_dir / "predictions.csv", index=False)
 
     print(json.dumps(metrics, indent=2))
