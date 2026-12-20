@@ -1,0 +1,171 @@
+grid,task,model,input,lr,epochs,batch,grad_accum,gpu,precision,seed,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1
+colab-grid,frame,XLM-R base,head,3e-5,4,16,1,L4,bf16,11,0.646018,0.587582,0.584071,0.629079
+colab-grid,frame,XLM-R base,head,3e-5,4,16,1,L4,bf16,22,0.752212,0.672421,0.725664,0.730618
+colab-grid,frame,XLM-R base,head,3e-5,4,16,1,L4,bf16,33,0.690265,0.676018,0.699115,0.74644
+colab-grid,frame,XLM-R base,head,3e-5,4,16,1,L4,bf16,44,0.743363,0.695614,0.734513,0.754123
+colab-grid,frame,XLM-R base,head,3e-5,4,16,1,L4,bf16,55,0.654867,0.518555,0.60177,0.484872
+colab-grid,frame,XLM-R large,head,1e-5,10,16,1,L4,bf16,11,0.734513,0.695685,0.778761,0.777015
+colab-grid,frame,XLM-R large,head,1e-5,10,16,1,L4,bf16,22,0.80531,0.740526,0.79646,0.802469
+colab-grid,frame,XLM-R large,head,1e-5,10,16,1,L4,bf16,33,0.734513,0.672133,0.716814,0.708427
+colab-grid,frame,XLM-R large,head,1e-5,10,16,1,L4,bf16,44,0.769912,0.713913,0.787611,0.822989
+colab-grid,frame,XLM-R large,head,1e-5,10,16,1,L4,bf16,55,0.80531,0.752232,0.79646,0.808444
+colab-grid,frame,XLM-R large,head,1e-5,6,16,1,L4,bf16,11,0.787611,0.736235,0.761062,0.780068
+colab-grid,frame,XLM-R large,head,1e-5,6,16,1,L4,bf16,22,0.734513,0.670658,0.761062,0.75983
+colab-grid,frame,XLM-R large,head,1e-5,6,16,1,L4,bf16,33,0.716814,0.67964,0.761062,0.773922
+colab-grid,frame,XLM-R large,head,1e-5,6,16,1,L4,bf16,44,0.778761,0.715117,0.778761,0.795929
+colab-grid,frame,XLM-R large,head,1e-5,6,16,1,L4,bf16,55,0.681416,0.612381,0.725664,0.750193
+colab-grid,frame,XLM-R large,head,2e-5,10,16,1,L4,bf16,11,0.752212,0.704009,0.761062,0.797215
+colab-grid,frame,XLM-R large,head,2e-5,10,16,1,L4,bf16,22,0.522124,0.301863,0.522124,0.317849
+colab-grid,frame,XLM-R large,head,2e-5,10,16,1,L4,bf16,33,0.690265,0.64741,0.699115,0.713507
+colab-grid,frame,XLM-R large,head,2e-5,10,16,1,L4,bf16,44,0.725664,0.65505,0.752212,0.754083
+colab-grid,frame,XLM-R large,head,2e-5,10,16,1,L4,bf16,55,0.725664,0.677661,0.752212,0.792134
+colab-grid,frame,XLM-R large,head,2e-5,6,16,1,L4,bf16,11,0.610619,0.56431,0.646018,0.680374
+colab-grid,frame,XLM-R large,head,2e-5,6,16,1,L4,bf16,22,0.690265,0.64216,0.761062,0.799712
+colab-grid,frame,XLM-R large,head,2e-5,6,16,1,L4,bf16,33,0.752212,0.68393,0.769912,0.759898
+colab-grid,frame,XLM-R large,head,2e-5,6,16,1,L4,bf16,44,0.79646,0.749146,0.80531,0.819118
+colab-grid,frame,XLM-R large,head,2e-5,6,16,1,L4,bf16,55,0.699115,0.659212,0.769912,0.808865
+colab-grid,stance,XLM-R base,head,2e-5,6,16,1,L4,bf16,11,0.59292,0.575165,0.743363,0.73802
+colab-grid,stance,XLM-R base,head,2e-5,6,16,1,L4,bf16,22,0.539823,0.510849,0.637168,0.609109
+colab-grid,stance,XLM-R base,head,2e-5,6,16,1,L4,bf16,33,0.663717,0.666521,0.761062,0.759871
+colab-grid,stance,XLM-R base,head,2e-5,6,16,1,L4,bf16,44,0.575221,0.569841,0.761062,0.754965
+colab-grid,stance,XLM-R base,head,2e-5,6,16,1,L4,bf16,55,0.628319,0.631897,0.699115,0.686038
+colab-grid,stance,XLM-R large,head,1e-5,10,16,1,L4,bf16,11,0.637168,0.630162,0.707965,0.696281
+colab-grid,stance,XLM-R large,head,1e-5,10,16,1,L4,bf16,22,0.716814,0.722848,0.734513,0.738546
+colab-grid,stance,XLM-R large,head,1e-5,10,16,1,L4,bf16,33,0.761062,0.762174,0.80531,0.804824
+colab-grid,stance,XLM-R large,head,1e-5,10,16,1,L4,bf16,44,0.707965,0.711382,0.823009,0.827548
+colab-grid,stance,XLM-R large,head,1e-5,10,16,1,L4,bf16,55,0.734513,0.733625,0.778761,0.770195
+colab-grid,stance,XLM-R large,head,1e-5,6,16,1,L4,bf16,11,0.707965,0.708996,0.787611,0.789685
+colab-grid,stance,XLM-R large,head,1e-5,6,16,1,L4,bf16,22,0.59292,0.514054,0.681416,0.638719
+colab-grid,stance,XLM-R large,head,1e-5,6,16,1,L4,bf16,33,0.707965,0.707621,0.814159,0.812733
+colab-grid,stance,XLM-R large,head,1e-5,6,16,1,L4,bf16,44,0.725664,0.726624,0.761062,0.765831
+colab-grid,stance,XLM-R large,head,1e-5,6,16,1,L4,bf16,55,0.672566,0.667308,0.814159,0.819592
+colab-grid,stance,XLM-R large,head,2e-5,10,16,1,L4,bf16,11,0.734513,0.734384,0.787611,0.786822
+colab-grid,stance,XLM-R large,head,2e-5,10,16,1,L4,bf16,22,0.548673,0.546267,0.619469,0.622653
+colab-grid,stance,XLM-R large,head,2e-5,10,16,1,L4,bf16,33,0.637168,0.592981,0.637168,0.571024
+colab-grid,stance,XLM-R large,head,2e-5,10,16,1,L4,bf16,44,0.637168,0.634608,0.707965,0.715308
+colab-grid,stance,XLM-R large,head,2e-5,10,16,1,L4,bf16,55,0.690265,0.695237,0.681416,0.686178
+colab-grid,stance,XLM-R large,head,2e-5,6,16,1,L4,bf16,11,0.681416,0.689446,0.79646,0.798931
+colab-grid,stance,XLM-R large,head,2e-5,6,16,1,L4,bf16,22,0.734513,0.739785,0.79646,0.796223
+colab-grid,stance,XLM-R large,head,2e-5,6,16,1,L4,bf16,33,0.761062,0.766397,0.787611,0.792635
+colab-grid,stance,XLM-R large,head,2e-5,6,16,1,L4,bf16,44,0.725664,0.732923,0.761062,0.759489
+colab-grid,stance,XLM-R large,head,2e-5,6,16,1,L4,bf16,55,0.707965,0.708727,0.725664,0.725835
+colab-grid-mbert,frame,mBERT,head,2e-5,10,8,2,T4,fp16,11,0.743363,0.644563,0.734513,0.709954
+colab-grid-mbert,frame,mBERT,head,2e-5,10,8,2,T4,fp16,22,0.725664,0.63321,0.707965,0.693351
+colab-grid-mbert,frame,mBERT,head,2e-5,10,8,2,T4,fp16,33,0.734513,0.631223,0.699115,0.682339
+colab-grid-mbert,frame,mBERT,head,2e-5,10,8,2,T4,fp16,44,0.734513,0.585076,0.734513,0.694083
+colab-grid-mbert,frame,mBERT,head,2e-5,10,8,2,T4,fp16,55,0.769912,0.681187,0.734513,0.720507
+colab-grid-mbert,frame,mBERT,head,2e-5,6,8,2,T4,fp16,11,0.769912,0.616727,0.716814,0.732044
+colab-grid-mbert,frame,mBERT,head,2e-5,6,8,2,T4,fp16,22,0.734513,0.584511,0.716814,0.631479
+colab-grid-mbert,frame,mBERT,head,2e-5,6,8,2,T4,fp16,33,0.716814,0.609132,0.699115,0.7185
+colab-grid-mbert,frame,mBERT,head,2e-5,6,8,2,T4,fp16,44,0.672566,0.586782,0.707965,0.686672
+colab-grid-mbert,frame,mBERT,head,2e-5,6,8,2,T4,fp16,55,0.690265,0.547916,0.707965,0.700121
+colab-grid-mbert,frame,mBERT,head,3e-5,10,8,2,T4,fp16,11,0.752212,0.662374,0.725664,0.728952
+colab-grid-mbert,frame,mBERT,head,3e-5,10,8,2,T4,fp16,22,0.761062,0.671258,0.725664,0.693954
+colab-grid-mbert,frame,mBERT,head,3e-5,10,8,2,T4,fp16,33,0.725664,0.590014,0.707965,0.695856
+colab-grid-mbert,frame,mBERT,head,3e-5,10,8,2,T4,fp16,44,0.716814,0.575655,0.752212,0.77527
+colab-grid-mbert,frame,mBERT,head,3e-5,10,8,2,T4,fp16,55,0.761062,0.69609,0.743363,0.744832
+colab-grid-mbert,frame,mBERT,head,3e-5,6,8,2,T4,fp16,11,0.725664,0.618218,0.699115,0.619853
+colab-grid-mbert,frame,mBERT,head,3e-5,6,8,2,T4,fp16,22,0.778761,0.681704,0.743363,0.725176
+colab-grid-mbert,frame,mBERT,head,3e-5,6,8,2,T4,fp16,33,0.752212,0.662429,0.787611,0.797958
+colab-grid-mbert,frame,mBERT,head,3e-5,6,8,2,T4,fp16,44,0.743363,0.651543,0.725664,0.700694
+colab-grid-mbert,frame,mBERT,head,3e-5,6,8,2,T4,fp16,55,0.725664,0.574604,0.690265,0.686828
+colab-grid-mbert,stance,mBERT,head,2e-5,10,8,2,T4,fp16,11,0.654867,0.636402,0.610619,0.561306
+colab-grid-mbert,stance,mBERT,head,2e-5,10,8,2,T4,fp16,22,0.654867,0.652209,0.707965,0.690611
+colab-grid-mbert,stance,mBERT,head,2e-5,10,8,2,T4,fp16,33,0.628319,0.608966,0.637168,0.608279
+colab-grid-mbert,stance,mBERT,head,2e-5,10,8,2,T4,fp16,44,0.566372,0.567752,0.637168,0.627282
+colab-grid-mbert,stance,mBERT,head,2e-5,10,8,2,T4,fp16,55,0.59292,0.58152,0.628319,0.614792
+colab-grid-mbert,stance,mBERT,head,2e-5,6,8,2,T4,fp16,11,0.637168,0.639203,0.725664,0.716371
+colab-grid-mbert,stance,mBERT,head,2e-5,6,8,2,T4,fp16,22,0.575221,0.567988,0.610619,0.595242
+colab-grid-mbert,stance,mBERT,head,2e-5,6,8,2,T4,fp16,33,0.415929,0.362382,0.486726,0.408509
+colab-grid-mbert,stance,mBERT,head,2e-5,6,8,2,T4,fp16,44,0.575221,0.570605,0.663717,0.657953
+colab-grid-mbert,stance,mBERT,head,2e-5,6,8,2,T4,fp16,55,0.619469,0.597074,0.672566,0.648115
+colab-grid-mbert,stance,mBERT,head,3e-5,10,8,2,T4,fp16,11,0.530973,0.500077,0.539823,0.517204
+colab-grid-mbert,stance,mBERT,head,3e-5,10,8,2,T4,fp16,22,0.628319,0.634804,0.557522,0.562114
+colab-grid-mbert,stance,mBERT,head,3e-5,10,8,2,T4,fp16,33,0.530973,0.516904,0.557522,0.533918
+colab-grid-mbert,stance,mBERT,head,3e-5,10,8,2,T4,fp16,44,0.646018,0.646713,0.699115,0.695805
+colab-grid-mbert,stance,mBERT,head,3e-5,10,8,2,T4,fp16,55,0.610619,0.614574,0.60177,0.600429
+colab-grid-mbert,stance,mBERT,head,3e-5,6,8,2,T4,fp16,11,0.513274,0.516756,0.637168,0.614351
+colab-grid-mbert,stance,mBERT,head,3e-5,6,8,2,T4,fp16,22,0.566372,0.570995,0.628319,0.620537
+colab-grid-mbert,stance,mBERT,head,3e-5,6,8,2,T4,fp16,33,0.637168,0.635059,0.628319,0.620399
+colab-grid-mbert,stance,mBERT,head,3e-5,6,8,2,T4,fp16,44,0.548673,0.52226,0.637168,0.621911
+colab-grid-mbert,stance,mBERT,head,3e-5,6,8,2,T4,fp16,55,0.557522,0.538351,0.681416,0.655382
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,11,0.769912,0.7425,0.761062,0.770995
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,22,0.752212,0.592513,0.699115,0.560806
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,33,0.743363,0.651492,0.769912,0.763394
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,44,0.690265,0.605306,0.699115,0.604701
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,55,0.743363,0.642566,0.752212,0.758466
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,11,0.690265,0.529598,0.690265,0.593807
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,22,0.725664,0.580361,0.707965,0.559402
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,33,0.681416,0.52904,0.725664,0.648235
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,44,0.734513,0.580535,0.743363,0.594704
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,55,0.725664,0.563322,0.716814,0.565504
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,11,0.699115,0.58401,0.743363,0.714379
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,22,0.743363,0.642045,0.769912,0.744361
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,33,0.814159,0.771631,0.769912,0.765396
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,44,0.734513,0.637824,0.769912,0.746504
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,55,0.716814,0.614381,0.769912,0.76402
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,11,0.725664,0.646064,0.769912,0.619257
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,22,0.761062,0.598775,0.752212,0.654814
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,33,0.699115,0.599201,0.707965,0.62566
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,44,0.761062,0.706998,0.778761,0.787045
+colab-grid-mdeb,frame,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,55,0.787611,0.724838,0.80531,0.833385
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,11,0.716814,0.718938,0.725664,0.728665
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,22,0.619469,0.608627,0.707965,0.701562
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,33,0.619469,0.61746,0.743363,0.733505
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,44,0.690265,0.694319,0.699115,0.703067
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,10,8,2,T4,fp32,55,0.672566,0.662575,0.716814,0.697787
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,11,0.637168,0.616051,0.752212,0.738622
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,22,0.522124,0.477056,0.628319,0.587229
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,33,0.663717,0.664102,0.761062,0.753424
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,44,0.654867,0.657663,0.761062,0.753355
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,2e-5,6,8,2,T4,fp32,55,0.59292,0.558984,0.628319,0.568695
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,11,0.707965,0.705063,0.734513,0.722928
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,22,0.654867,0.650102,0.654867,0.653321
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,33,0.610619,0.591295,0.725664,0.705019
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,44,0.637168,0.62108,0.716814,0.693029
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,10,8,2,T4,fp32,55,0.628319,0.614985,0.725664,0.707711
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,11,0.672566,0.669118,0.752212,0.751731
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,22,0.60177,0.578121,0.707965,0.688856
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,33,0.654867,0.654366,0.734513,0.720097
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,44,0.690265,0.691503,0.778761,0.775685
+colab-grid-mdeb,stance,mDeBERTa-v3 base,head,3e-5,6,8,2,T4,fp32,55,0.681416,0.676174,0.752212,0.748031
+colab-grid-h16,frame,XLM-R large,head,1e-5,10,8,2,T4,fp16,11,0.778761,0.702719,0.787611,0.775698
+colab-grid-h16,frame,XLM-R large,head,1e-5,10,8,2,T4,fp16,22,0.787611,0.740493,0.79646,0.830171
+colab-grid-h16,frame,XLM-R large,head,1e-5,10,8,2,T4,fp16,33,0.752212,0.715683,0.778761,0.791787
+colab-grid-h16,frame,XLM-R large,head,1e-5,10,8,2,T4,fp16,44,0.752212,0.704302,0.778761,0.784124
+colab-grid-h16,frame,XLM-R large,head,1e-5,10,8,2,T4,fp16,55,0.725664,0.654607,0.699115,0.705724
+colab-grid-h16,stance,XLM-R large,head,2e-5,6,8,2,T4,fp16,11,0.707965,0.715758,0.769912,0.774031
+colab-grid-h16,stance,XLM-R large,head,2e-5,6,8,2,T4,fp16,22,0.557522,0.520438,0.690265,0.669591
+colab-grid-h16,stance,XLM-R large,head,2e-5,6,8,2,T4,fp16,33,0.716814,0.725903,0.787611,0.787575
+colab-grid-h16,stance,XLM-R large,head,2e-5,6,8,2,T4,fp16,44,0.769912,0.771941,0.787611,0.79004
+colab-grid-h16,stance,XLM-R large,head,2e-5,6,8,2,T4,fp16,55,0.734513,0.731725,0.80531,0.807044
+colab-grid-ht16,frame,XLM-R large,head_tail,1e-5,10,8,2,T4,fp16,11,0.743363,0.689168,0.734513,0.717864
+colab-grid-ht16,frame,XLM-R large,head_tail,1e-5,10,8,2,T4,fp16,22,0.80531,0.75667,0.769912,0.79546
+colab-grid-ht16,frame,XLM-R large,head_tail,1e-5,10,8,2,T4,fp16,33,0.690265,0.631216,0.761062,0.766631
+colab-grid-ht16,frame,XLM-R large,head_tail,1e-5,10,8,2,T4,fp16,44,0.752212,0.710743,0.823009,0.826663
+colab-grid-ht16,frame,XLM-R large,head_tail,1e-5,10,8,2,T4,fp16,55,0.734513,0.701461,0.716814,0.734516
+colab-grid-ht16,stance,XLM-R large,head_tail,2e-5,6,8,2,T4,fp16,11,0.743363,0.742836,0.80531,0.805114
+colab-grid-ht16,stance,XLM-R large,head_tail,2e-5,6,8,2,T4,fp16,22,0.672566,0.669359,0.734513,0.739144
+colab-grid-ht16,stance,XLM-R large,head_tail,2e-5,6,8,2,T4,fp16,33,0.707965,0.702829,0.80531,0.80251
+colab-grid-ht16,stance,XLM-R large,head_tail,2e-5,6,8,2,T4,fp16,44,0.699115,0.700342,0.778761,0.783333
+colab-grid-ht16,stance,XLM-R large,head_tail,2e-5,6,8,2,T4,fp16,55,0.725664,0.729838,0.734513,0.735521
+colab-grid-head-b8,frame,XLM-R large,head,1e-5,10,8,1,T4,fp16,11,0.79646,0.726243,0.725664,0.747037
+colab-grid-head-b8,frame,XLM-R large,head,1e-5,10,8,1,T4,fp16,22,0.761062,0.717094,0.778761,0.774703
+colab-grid-head-b8,frame,XLM-R large,head,1e-5,10,8,1,T4,fp16,33,0.725664,0.686592,0.734513,0.734223
+colab-grid-head-b8,frame,XLM-R large,head,1e-5,10,8,1,T4,fp16,44,0.80531,0.722672,0.743363,0.745989
+colab-grid-head-b8,frame,XLM-R large,head,1e-5,10,8,1,T4,fp16,55,0.787611,0.737082,0.752212,0.772018
+colab-grid-head-b8,stance,XLM-R large,head,2e-5,6,8,1,T4,fp16,11,0.353982,0.174292,0.380531,0.183761
+colab-grid-head-b8,stance,XLM-R large,head,2e-5,6,8,1,T4,fp16,22,0.725664,0.7195,0.752212,0.750691
+colab-grid-head-b8,stance,XLM-R large,head,2e-5,6,8,1,T4,fp16,33,0.725664,0.731652,0.778761,0.77847
+colab-grid-head-b8,stance,XLM-R large,head,2e-5,6,8,1,T4,fp16,44,0.672566,0.662838,0.716814,0.708085
+colab-grid-head-b8,stance,XLM-R large,head,2e-5,6,8,1,T4,fp16,55,0.699115,0.706525,0.743363,0.745913
+colab-grid-headtail,frame,XLM-R large,head_tail,1e-5,10,8,1,T4,fp16,11,0.761062,0.708401,0.761062,0.752836
+colab-grid-headtail,frame,XLM-R large,head_tail,1e-5,10,8,1,T4,fp16,22,0.79646,0.726125,0.752212,0.714667
+colab-grid-headtail,frame,XLM-R large,head_tail,1e-5,10,8,1,T4,fp16,33,0.752212,0.685071,0.743363,0.737697
+colab-grid-headtail,frame,XLM-R large,head_tail,1e-5,10,8,1,T4,fp16,44,0.840708,0.790519,0.80531,0.836484
+colab-grid-headtail,frame,XLM-R large,head_tail,1e-5,10,8,1,T4,fp16,55,0.787611,0.721634,0.79646,0.804746
+colab-grid-headtail,stance,XLM-R large,head_tail,2e-5,6,8,1,T4,fp16,11,0.557522,0.551209,0.725664,0.730054
+colab-grid-headtail,stance,XLM-R large,head_tail,2e-5,6,8,1,T4,fp16,22,0.699115,0.668097,0.725664,0.703014
+colab-grid-headtail,stance,XLM-R large,head_tail,2e-5,6,8,1,T4,fp16,33,0.725664,0.72558,0.761062,0.764561
+colab-grid-headtail,stance,XLM-R large,head_tail,2e-5,6,8,1,T4,fp16,44,0.690265,0.695172,0.743363,0.738213
+colab-grid-headtail,stance,XLM-R large,head_tail,2e-5,6,8,1,T4,fp16,55,0.389381,0.303535,0.451327,0.344262
