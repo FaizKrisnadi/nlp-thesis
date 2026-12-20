@@ -1,6 +1,6 @@
 # Indonesian Neutral re-read: verdicts
 
-Re-read done 2026-11-07, about 01:00 WIB, by Muse, for Faiz to inspect.
+Re-read done 2026-11-07, about 01:00 WIB, first pass by Muse, then checked by Faiz.
 Source: `INDONESIAN_NEUTRAL_REREAD_PACK.md` in this same folder (full text of all 12 articles).
 Judged against the thesis stance codebook (`codebook/stance_codebook.md` in the thesis repo):
 Supportive is a positive overall evaluation or primary emphasis on benefits, defenses, or achievements;
@@ -9,8 +9,8 @@ Opposed is a negative overall evaluation or primary emphasis on risks, criticism
 Coding rule: use the article's dominant evaluative direction, not isolated phrases. Process reporting on
 delays, negotiations, or administrative hurdles can still be Neutral if mainly descriptive. Opposed only
 when criticism, failure, or risk is clearly foregrounded as the main evaluative thrust.
-Labels are from the thesis labeller, not human gold labels. These verdicts are Muse's first pass, not
-Faiz's own verdict; he asked to inspect them.
+Labels are from the thesis labeller, not human gold labels. The verdicts below are
+Muse's first pass, and Faiz has checked them.
 
 ## Verdict table
 
@@ -46,7 +46,5 @@ article's main evaluative thrust. The model is cueing on local vocabulary rather
 overall evaluative direction. That is a learnability gap on 527 training articles, not evidence the
 labels are wrong.
 
-Caveats: this is one reader (Muse), not an independent human audit, and n=12 is small. Article 3 is
+Caveats: this is one first-pass reader (Muse) with a check by Faiz, not an independent audit, and n=12 is small. Article 3 is
 genuinely borderline and could reasonably go either way. Article 6 is the next closest to Opposed.
-Faiz's own inspection is the check that matters; if he disagrees on any article, his verdict replaces
-this one.
